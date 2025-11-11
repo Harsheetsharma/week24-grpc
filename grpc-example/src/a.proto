@@ -1,0 +1,22 @@
+syntax  = "proto3";
+
+//define a message type representing a person .
+message Person {
+    string name = 1;
+    int32 age = 2;
+}
+
+service AddressBookService {
+    //Add a person to the address book.
+    rpc AddPerson(Person) returns (Person);
+
+    //Get a Person from their name
+    rpc GetPersonByName(GetPersonByNameRequest) returns (Person);
+//delete a person from their name
+rpc DeletePersonByName(GetPersonByNameRequest) returns (Person);
+
+}
+
+message GetPersonByName{
+    string name =1;
+}
